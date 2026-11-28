@@ -131,8 +131,7 @@ li { margin-bottom: .3rem; }
 }
 .topnav a:hover { color: var(--gold-soft); border-bottom-color: rgba(201, 162, 77, .5); }
 .topnav a.active { color: var(--gold); border-bottom-color: var(--gold); }
-.navselect { display: none; }
-.nav-long { font-weight: inherit; margin-left: .28em; }
+.navmenu { display: none; }
 
 /* ---------- Обложка ---------- */
 
@@ -334,29 +333,45 @@ li { margin-bottom: .3rem; }
 @media (max-width: 720px) {
   body { font-size: 16px; }
   .wrap { width: calc(100% - 28px); }
-  .brand__text em { display: none; }
   .topbar__in { gap: 8px; flex-wrap: nowrap; padding: 6px 0; }
-  .brand { flex: none; gap: 8px; }
-  .brand__mark { width: 28px; height: 28px; font-size: .95rem; }
-  .brand__text { font-size: .74rem; letter-spacing: .02em; white-space: nowrap; }
+  .brand { flex: none; }
+  .brand__text { white-space: nowrap; }
   .topnav {
-    margin-left: auto; width: auto; flex: 1 1 auto; min-width: 0;
-    flex-wrap: nowrap; overflow: visible;
+    position: relative; margin-left: auto; min-width: 0;
+    flex-wrap: nowrap; gap: 6px; align-items: center; overflow: visible;
     -webkit-mask-image: none; mask-image: none;
   }
-  .topnav a:not([data-nav="path"]) { display: none; }
-  .topnav a { padding: 10px 8px; font-size: max(11px, .6rem); white-space: nowrap; min-height: 44px; }
-  .nav-long { display: none; }
-  .navselect {
-    display: block; margin-left: auto; flex: none; max-width: 148px;
-    appearance: none; -webkit-appearance: none;
-    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c9a24d' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 6px center / 10px 7px;
-    border: 0; border-bottom: 2px solid rgba(201, 162, 77, .55);
-    color: #e9dfc8; font-family: var(--sans); font-size: max(11px, .62rem);
-    letter-spacing: .1em; text-transform: uppercase;
-    padding: 0 24px 0 8px; min-height: 44px; cursor: pointer;
+  .topnav > a { display: none; }
+  .topnav a { padding: 10px 6px; font-size: max(11px, .6rem); white-space: nowrap; min-height: 44px; }
+  .navmenu {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 0; flex: none;
+    background: transparent; color: var(--gold-soft);
+    border: 1px solid rgba(201, 162, 77, .45); border-radius: 3px;
+    cursor: pointer;
   }
-  .navselect option { color: var(--ink); background: var(--paper-hi); }
+  .navmenu[aria-expanded="true"] { background: rgba(201, 162, 77, .18); }
+  .navmenu__bars, .navmenu__bars::before, .navmenu__bars::after {
+    display: block; width: 16px; height: 2px; background: currentColor;
+  }
+  .navmenu__bars { position: relative; }
+  .navmenu__bars::before, .navmenu__bars::after { content: ""; position: absolute; left: 0; }
+  .navmenu__bars::before { top: -5px; }
+  .navmenu__bars::after { top: 5px; }
+  .navmenu__panel {
+    position: absolute; right: 0; top: calc(100% + 8px); min-width: 224px;
+    background: var(--paper-hi); border: 2px solid var(--ink);
+    box-shadow: 6px 6px 0 rgba(16, 29, 22, .18);
+    padding: 6px; display: grid; gap: 2px; z-index: 60;
+  }
+  .navmenu__panel[hidden] { display: none; }
+  .navmenu__panel a {
+    display: flex; align-items: center; min-height: 44px; padding: 0 12px;
+    color: var(--ink); text-decoration: none;
+    font-family: var(--sans); font-size: max(11px, .68rem);
+    letter-spacing: .1em; text-transform: uppercase;
+  }
+  .navmenu__panel a.active { background: var(--ink); color: var(--gold-soft); }
   .brand { min-height: 44px; }
   .chip { min-height: 44px; padding: 8px 11px; }
   .footer__social a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -365,10 +380,6 @@ li { margin-bottom: .3rem; }
   .hero__stat { padding-right: 14px; margin-right: 14px; }
   .hero__stat b { font-size: 1.15rem; }
   .view-head { padding: 28px 0 6px; }
-}
-
-@media (max-width: 340px) {
-  .brand__text { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1350,18 +1361,20 @@ li { margin-bottom: .3rem; }
       <span class="brand__text">Путь Маугли<em>из джунглей к людям</em></span>
     </a>
     <nav class="topnav" aria-label="Разделы базы">
-      <a href="#/path" data-nav="path">Путь<b class="nav-long"> Маугли</b></a>
+      <a href="#/path" data-nav="path">Путь Маугли</a>
       <a href="#/tools" data-nav="tools">Инструменты</a>
       <a href="#/archetypes" data-nav="archetypes">Архетипы</a>
       <a href="#/about" data-nav="about">Как пользоваться</a>
       <a href="#/authors" data-nav="authors">Благодарности</a>
-      <select class="navselect" aria-label="Перейти в раздел">
-        <option value="">Разделы</option>
-        <option value="#/tools">Инструменты</option>
-        <option value="#/archetypes">Архетипы</option>
-        <option value="#/about">Как пользоваться</option>
-        <option value="#/authors">Благодарности</option>
-      </select>
+      <button class="navmenu" type="button" aria-expanded="false" aria-controls="navmenu" aria-label="Меню разделов">
+        <span class="navmenu__bars" aria-hidden="true"></span>
+      </button>
+      <div class="navmenu__panel" id="navmenu" hidden>
+        <a href="#/tools" data-nav="tools">Инструменты</a>
+        <a href="#/archetypes" data-nav="archetypes">Архетипы</a>
+        <a href="#/about" data-nav="about">Как пользоваться</a>
+        <a href="#/authors" data-nav="authors">Благодарности</a>
+      </div>
     </nav>
   </div>
 </header>
@@ -3258,6 +3271,7 @@ li { margin-bottom: .3rem; }
       '<div class="hero__stat"><b>' + KB.archetypes.length + '</b><span>архетипа</span></div>' +
       '<div class="hero__stat"><b>' + KB.authors.length + '</b><span>авторов</span></div>' +
       '</div>' +
+      '</div>' +
       '<figure class="hero__figure"><div class="hero__frame" role="img" aria-label="Гравюра: мальчик и чёрная пантера идут по тропе через джунгли"></div>' +
       '<figcaption>Маугли и Багира. Тропа к людям.</figcaption></figure>' +
       '</div></section>';
@@ -3644,7 +3658,6 @@ li { margin-bottom: .3rem; }
         (rest.length ? '<details class="author__more"><summary>Ещё ' + rest.length + '</summary><div class="author__tools author__tools--more">' + rest.map(chip).join("") + '</div></details>' : '') +
         (st.thanks ? '<p class="author__thanks"><b>Благодарность ведущего</b>' + st.thanks + '</p>' : '') +
         '<div class="author__actions">' +
-        '<button class="btn btn--ghost" type="button" data-copy="' + a.id + '">Скопировать карточку</button>' +
         '<button class="btn btn--ghost" type="button" data-card="' + a.id + '" title="PNG 1080×1080 для соцсетей">Скачать карточку</button>' +
         '</div>' +
         '<p class="author__status" data-status="' + a.id + '" role="status" aria-live="polite"></p>' +
@@ -3798,8 +3811,7 @@ li { margin-bottom: .3rem; }
       ? "Путь Маугли · клуб менторов СПбГУ"
       : title + " · Путь Маугли";
     setActiveNav(view);
-    var navSel = document.querySelector(".navselect");
-    if (navSel) navSel.value = view === "path" ? "" : "#/" + view;
+    closeMenu();
     window.scrollTo(0, 0);
 
     if (route.query.id && (seg[0] === "authors" || seg[0] === "archetypes")) {
@@ -4015,14 +4027,6 @@ li { margin-bottom: .3rem; }
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
-    var copyBtn = e.target.closest("[data-copy]");
-    if (copyBtn) {
-      var cid = copyBtn.getAttribute("data-copy");
-      copyText(authorCardText(AUTHORS[cid]), function (ok) {
-        setStatus(cid, ok ? "Карточка скопирована" : "Браузер не дал доступ к буферу — скачайте карточку файлом");
-      });
-      return;
-    }
     var cardBtn = e.target.closest("[data-card]");
     if (cardBtn) {
       var sid = cardBtn.getAttribute("data-card");
@@ -4050,9 +4054,30 @@ li { margin-bottom: .3rem; }
     if (e.target && e.target.id === "toolJump" && e.target.value) {
       location.hash = e.target.value;
     }
-    if (e.target && e.target.classList && e.target.classList.contains("navselect") && e.target.value) {
-      location.hash = e.target.value;
+  });
+
+  function closeMenu() {
+    var btn = document.querySelector(".navmenu");
+    var panel = document.getElementById("navmenu");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+    if (panel) panel.hidden = true;
+  }
+
+  document.addEventListener("click", function (e) {
+    var panel = document.getElementById("navmenu");
+    if (!panel) return;
+    var btn = e.target.closest && e.target.closest(".navmenu");
+    if (btn) {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      panel.hidden = open;
+      return;
     }
+    if (!e.target.closest || !e.target.closest(".navmenu__panel")) closeMenu();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeMenu();
   });
 
   window.addEventListener("hashchange", render);
